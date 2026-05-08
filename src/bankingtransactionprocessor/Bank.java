@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Bank {
 
-    private HashMap<String, BankAccount> accounts;
+    private HashMap<Integer, BankAccount> accounts;
 
     public Bank() {
 
@@ -13,16 +13,23 @@ public class Bank {
 
     public void addAccount(BankAccount account) {
         accounts.put(account.getId(), account);
+
     }
 
-    public BankAccount getAccount(String id) {
+    public BankAccount getAccount(int id) {
         return accounts.get(id);
     }
 
     public void printAccounts() {
-        for (BankAccount acc : accounts.values()) {
-            System.out.println(acc.getId() + ", balanci " + acc.getBalance());
+        if (accounts.isEmpty()) {
+            System.out.println("Nuk ka accounts.");
+            return;
+        }
+
+        for (BankAccount a : accounts.values()) {
+            System.out.println(a);
         }
     }
-
 }
+
+

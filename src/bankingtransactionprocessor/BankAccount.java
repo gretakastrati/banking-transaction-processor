@@ -2,15 +2,15 @@ package bankingtransactionprocessor;
 
 public class BankAccount {
 
-    private String id;
+    private int id;
     private double balance;
 
-    public BankAccount(String id, double balance) {
+    public BankAccount(int id, double balance) {
         this.id = id;
         this.balance = balance;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -19,8 +19,9 @@ public class BankAccount {
     }
 
     public void deposit(double amount) {
-
-        balance += amount;
+        if (amount > 0) {
+            balance += amount;
+        }
     }
 
     public boolean withdraw(double amount) {
@@ -32,6 +33,11 @@ public class BankAccount {
         balance -= amount;
 
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "Account: " + id + " | Balanca: " + balance;
     }
 
 }

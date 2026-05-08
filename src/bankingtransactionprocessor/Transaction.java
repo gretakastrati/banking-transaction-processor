@@ -2,17 +2,17 @@ package bankingtransactionprocessor;
 
 public class Transaction {
 
-    private String accountId;
+    private int accountId;
     private double amount;
     private String type;
 
-    public Transaction(String accountId, double amount, String type) {
+    public Transaction(int accountId, double amount, String type) {
         this.accountId = accountId;
         this.amount = amount;
         this.type = type;
     }
 
-    public String getAccountId() {
+    public int getAccountId() {
         return accountId;
     }
 
