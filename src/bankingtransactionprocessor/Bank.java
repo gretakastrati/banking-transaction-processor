@@ -7,13 +7,15 @@ public class Bank {
     private HashMap<Integer, BankAccount> accounts;
 
     public Bank() {
-
         accounts = new HashMap<>();
     }
 
     public void addAccount(BankAccount account) {
+        if (accounts.containsKey(account.getId())) {
+            System.out.println("Account me kete ID ekziston!");
+            return;
+        }
         accounts.put(account.getId(), account);
-
     }
 
     public BankAccount getAccount(int id) {
@@ -31,5 +33,3 @@ public class Bank {
         }
     }
 }
-
-

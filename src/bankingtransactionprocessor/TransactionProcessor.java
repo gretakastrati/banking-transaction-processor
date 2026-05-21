@@ -29,7 +29,6 @@ public class TransactionProcessor {
                 continue;
             }
 
-            String type = t.getType().toLowerCase();
             double amount = t.getAmount();
 
             if (amount <= 0) {
@@ -42,11 +41,10 @@ public class TransactionProcessor {
             }
 
             if (acc.getBalance() < 50) {
-                System.out.println("ANOMALI: Balanc shume i ulet");
+                System.out.println("ANOMALI: Balance shume i ulet");
             }
-           
-           
-            if (type.equals("deposit")) {
+
+            if (t.getType() == TransactionType.DEPOSIT) {
 
                 if (amount > MAX_DEPOSIT) {
                     System.out.println("Deposit refuzohet sepse tejkalohet limiti: " + amount);
@@ -56,7 +54,7 @@ public class TransactionProcessor {
                 acc.deposit(amount);
                 System.out.println("Deposit perfundoi: " + amount);
 
-            } else if (type.equals("withdraw")) {
+            } else if (t.getType() == TransactionType.WITHDRAW) {
 
                 if (amount > MAX_WITHDRAW) {
                     System.out.println("Withdraw refuzohet sepse tejkalohet limiti: " + amount);
@@ -69,9 +67,8 @@ public class TransactionProcessor {
                     System.out.println("Withdraw deshtoi sepse balanci eshte i pamjaftueshem");
                 }
 
-            } else {
-                System.out.println("Tip i transaksionit nuk eshte i njohur: " + type);
             }
         }
     }
+
 }

@@ -19,19 +19,23 @@ public class BankAccount {
     }
 
     public void deposit(double amount) {
-        if (amount > 0) {
-            balance += amount;
+        if (amount <= 0) {
+            System.out.println("Shuma per deposit duhet te jete pozitive.");
+            return;
         }
+        balance += amount;
     }
 
     public boolean withdraw(double amount) {
+        if (amount <= 0) {
+            System.out.println("Shuma per withdraw duhet te jete pozitive.");
+            return false;
+        }
 
         if (amount > balance) {
-
             return false;
         }
         balance -= amount;
-
         return true;
     }
 
@@ -39,5 +43,4 @@ public class BankAccount {
     public String toString() {
         return "Account: " + id + " | Balanca: " + balance;
     }
-
 }

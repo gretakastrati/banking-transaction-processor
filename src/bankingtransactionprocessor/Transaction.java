@@ -4,9 +4,9 @@ public class Transaction {
 
     private int accountId;
     private double amount;
-    private String type;
+    private TransactionType type;
 
-    public Transaction(int accountId, double amount, String type) {
+    public Transaction(int accountId, double amount, TransactionType type) {
         this.accountId = accountId;
         this.amount = amount;
         this.type = type;
@@ -20,8 +20,13 @@ public class Transaction {
         return amount;
     }
 
-    public String getType() {
+    public TransactionType getType() {
         return type;
+    }
+
+    @Override
+    public String toString() {
+        return type + " | " + amount;
     }
 
 }
