@@ -9,7 +9,8 @@ public class BankingTransactionProcessor {
         Scanner scanner = new Scanner(System.in);
         Bank bank = new Bank();
         TransactionProcessor processor = new TransactionProcessor(bank);
-        System.out.println("PROCESORI I TRANSAKSIONEVE BANKARE");
+        System.out.println("PROCESORI I TRANSAKSIONEVE BANKARE"); 
+        System.out.println("");
         while (true) {
             System.out.println("1. Shto account");
             System.out.println("2. Shto transaksion");
